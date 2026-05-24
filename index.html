@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Case Competition Atlas — Vanshie's Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0b0f1a;--bg2:#111827;--bg3:#1a2233;--bg4:#1f2d42;
+--border:#1e2d45;--border2:#2a3f5c;
+--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+--blue:#3b82f6;--blue2:#60a5fa;--bluebg:#1e3a5f;
+--amber:#f59e0b;--amberbg:#3d2a00;
+--emerald:#10b981;--emeraldbg:#0d3d2a;
+--purple:#a78bfa;--purplebg:#2e1f5e;
+--rose:#fb7185;--rosebg:#3d1220;
+--yellow:#fbbf24;--yellowbg:#3d2e00;
+--cyan:#22d3ee;--cyanbg:#0d3340;
+--orange:#fb923c;--orangebg:#3d1f00;
+--grad1:linear-gradient(135deg,#3b82f6,#8b5cf6);
+--rad:8px;--rad2:12px;--rad3:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+h1,h2,h3,h4,.font-syne{font-family:'Syne',sans-serif}
+a{color:var(--blue2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{cursor:pointer;font-family:'DM Sans',sans-serif}
+input,select{font-family:'DM Sans',sans-serif}
+
+/* HEADER */
+.header{background:linear-gradient(180deg,#0d1424 0%,var(--bg) 100%);border-bottom:1px solid var(--border);padding:0 2rem;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:1rem;height:64px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo-icon{width:36px;height:36px;background:var(--grad1);border-radius:var(--rad);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;font-family:'Syne',sans-serif;flex-shrink:0}
+.logo-text{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.3px}
+.logo-sub{font-size:12px;color:var(--text3);font-weight:400;margin-top:-2px}
+.header-right{display:flex;align-items:center;gap:12px}
+.search-wrap{position:relative}
+.search-input{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rad2);padding:8px 12px 8px 36px;color:var(--text);font-size:14px;width:280px;outline:none;transition:border-color .2s}
+.search-input:focus{border-color:var(--blue)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px;pointer-events:none}
+.view-btns{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rad);overflow:hidden}
+.view-btn{padding:7px 12px;background:none;border:none;color:var(--text3);font-size:14px;transition:all .2s}
+.view-btn.active{background:var(--blue);color:#fff}
+.bookmark-btn{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rad);padding:7px 12px;color:var(--text2);font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;transition:all .2s}
+.bookmark-btn:hover{border-color:var(--amber);color:var(--amber)}
+.bookmark-btn.active-filter{background:var(--amberbg);border-color:var(--amber);color:var(--amber)}
+
+/* HERO STATS */
+.hero{max-width:1400px;margin:0 auto;padding:2rem 2rem 0}
+.hero-title{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:.25rem;background:linear-gradient(135deg,#fff 30%,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:14px;color:var(--text3);margin-bottom:1.5rem}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.5rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad2);padding:1rem 1.25rem}
+.stat-num{font-size:26px;font-weight:700;font-family:'Syne',sans-serif;line-height:1}
+.stat-label{font-size:12px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+/* MAIN LAYOUT */
+.main{max-width:1400px;margin:0 auto;padding:1.5rem 2rem 4rem;display:grid;grid-template-columns:280px 1fr;gap:1.5rem}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:80px;height:fit-content;max-height:calc(100vh - 100px);overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+.filter-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad2);padding:1.25rem;margin-bottom:12px}
+.filter-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.clear-link{font-size:11px;color:var(--blue2);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400}
+.clear-link:hover{color:var(--text)}
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 10px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap;user-select:none}
+.chip:hover{border-color:var(--border2);color:var(--text)}
+.chip.active{border-color:var(--blue);background:rgba(59,130,246,.15);color:var(--blue2)}
+.chip.cat-consulting.active{border-color:var(--blue);background:var(--bluebg);color:var(--blue2)}
+.chip.cat-finance.active{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.chip.cat-marketing.active{border-color:var(--rose);background:var(--rosebg);color:var(--rose)}
+.chip.cat-social.active{border-color:var(--emerald);background:var(--emeraldbg);color:var(--emerald)}
+.chip.cat-hr.active{border-color:var(--purple);background:var(--purplebg);color:var(--purple)}
+.chip.cat-general.active{border-color:var(--cyan);background:var(--cyanbg);color:var(--cyan)}
+.chip.cat-technology.active{border-color:var(--orange);background:var(--orangebg);color:var(--orange)}
+.month-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
+.month-box{padding:6px 4px;text-align:center;border-radius:6px;border:1px solid var(--border);background:var(--bg3);font-size:10px;color:var(--text3);cursor:pointer;transition:all .2s}
+.month-box:hover{border-color:var(--border2)}
+.month-box.active{background:rgba(59,130,246,.15);border-color:var(--blue);color:var(--blue2)}
+.month-box.has-comp{border-color:var(--border2);color:var(--text2)}
+.result-count{font-size:13px;color:var(--text3);margin-bottom:1rem}
+.result-count strong{color:var(--text);font-weight:600}
+.sort-row{display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.sort-label{font-size:12px;color:var(--text3)}
+.sort-select{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rad);padding:6px 10px;color:var(--text);font-size:13px;outline:none;flex:1}
+.sort-select:focus{border-color:var(--blue)}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+.cards-list{display:flex;flex-direction:column;gap:8px}
+
+.comp-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad2);overflow:hidden;transition:border-color .2s,transform .15s;position:relative}
+.comp-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.comp-card.bookmarked{border-color:var(--amber)}
+.card-top{padding:1rem 1.25rem .75rem;cursor:pointer}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:.6rem}
+.card-organizer-row{display:flex;align-items:center;gap:8px;margin-bottom:.35rem}
+.org-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.org-name{font-size:11px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.card-name{font-size:15px;font-weight:600;font-family:'Syne',sans-serif;color:var(--text);line-height:1.3;flex:1}
+.card-actions{display:flex;gap:6px;flex-shrink:0;margin-top:2px}
+.icon-btn{background:none;border:none;padding:4px;border-radius:6px;color:var(--text3);font-size:16px;transition:all .2s;line-height:1}
+.icon-btn:hover{background:var(--bg3);color:var(--text)}
+.icon-btn.bookmarked{color:var(--amber)}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.75rem}
+.tag{padding:3px 8px;border-radius:12px;font-size:11px;font-weight:500;border:1px solid transparent}
+.tag-consulting{background:var(--bluebg);color:var(--blue2);border-color:rgba(59,130,246,.3)}
+.tag-finance{background:var(--amberbg);color:var(--amber);border-color:rgba(245,158,11,.3)}
+.tag-marketing{background:var(--rosebg);color:var(--rose);border-color:rgba(251,113,133,.3)}
+.tag-social{background:var(--emeraldbg);color:var(--emerald);border-color:rgba(16,185,129,.3)}
+.tag-hr{background:var(--purplebg);color:var(--purple);border-color:rgba(167,139,250,.3)}
+.tag-general{background:var(--cyanbg);color:var(--cyan);border-color:rgba(34,211,238,.3)}
+.tag-technology{background:var(--orangebg);color:var(--orange);border-color:rgba(251,146,60,.3)}
+.tag-india{background:rgba(16,185,129,.1);color:var(--emerald);border-color:rgba(16,185,129,.25)}
+.tag-global{background:rgba(59,130,246,.1);color:var(--blue2);border-color:rgba(59,130,246,.25)}
+.tag-ug{background:rgba(167,139,250,.1);color:var(--purple);border-color:rgba(167,139,250,.25)}
+.tag-pg{background:rgba(251,113,133,.1);color:var(--rose);border-color:rgba(251,113,133,.25)}
+.tag-corporate{background:rgba(245,158,11,.1);color:var(--amber);border-color:rgba(245,158,11,.25)}
+.tag-university{background:rgba(34,211,238,.1);color:var(--cyan);border-color:rgba(34,211,238,.25)}
+
+.card-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.meta-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text3)}
+.meta-item svg{flex-shrink:0}
+.meta-val{color:var(--text2);font-weight:500}
+.prestige-stars{display:flex;gap:2px}
+.star{font-size:11px}
+.star.filled{color:var(--amber)}
+.star.empty{color:var(--bg4)}
+.diff-badge{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.diff-high{background:rgba(239,68,68,.15);color:#f87171}
+.diff-medium{background:rgba(245,158,11,.15);color:var(--amber)}
+.diff-low{background:rgba(16,185,129,.15);color:var(--emerald)}
+
+.card-expand{padding:0 1.25rem;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s}
+.card-expand.open{max-height:800px;padding-bottom:1rem}
+.expand-divider{border:none;border-top:1px solid var(--border);margin-bottom:1rem}
+.expand-section{margin-bottom:.9rem}
+.expand-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:.35rem}
+.expand-text{font-size:13px;color:var(--text2);line-height:1.6}
+.rounds-list{list-style:none}
+.rounds-list li{font-size:13px;color:var(--text2);padding:4px 0;padding-left:16px;position:relative}
+.rounds-list li::before{content:'→';position:absolute;left:0;color:var(--blue);font-size:11px}
+.tips-text{font-size:13px;color:var(--text2);background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.15);border-radius:var(--rad);padding:.6rem .8rem;line-height:1.6}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:.5rem 1.25rem;border-top:1px solid var(--border);background:rgba(0,0,0,.15)}
+.footer-timeline{font-size:12px;color:var(--text3)}
+.footer-timeline span{color:var(--text2);font-weight:500}
+.website-link{font-size:12px;color:var(--blue2);display:flex;align-items:center;gap:3px}
+.expand-toggle{background:none;border:none;color:var(--text3);font-size:12px;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;transition:all .2s}
+.expand-toggle:hover{background:var(--bg3);color:var(--text)}
+.chevron{display:inline-block;transition:transform .25s}
+.chevron.open{transform:rotate(180deg)}
+
+/* LIST VIEW */
+.list-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad2);padding:.75rem 1.25rem;display:flex;align-items:center;gap:1rem;cursor:pointer;transition:all .2s}
+.list-card:hover{border-color:var(--border2)}
+.list-card.bookmarked{border-color:var(--amber)}
+.list-num{font-size:12px;color:var(--text3);min-width:24px;font-family:'Syne',sans-serif;font-weight:600}
+.list-main{flex:1;min-width:0}
+.list-name{font-size:14px;font-weight:600;font-family:'Syne',sans-serif;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-org{font-size:12px;color:var(--text3)}
+.list-meta{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.list-tag-wrap{display:flex;gap:4px}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:4rem 2rem;color:var(--text3)}
+.no-results-icon{font-size:48px;margin-bottom:1rem}
+.no-results h3{font-size:20px;color:var(--text2);margin-bottom:.5rem;font-family:'Syne',sans-serif}
+
+/* TIMELINE VIEW */
+.timeline-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad2);padding:1.5rem;margin-bottom:1.5rem}
+.timeline-title{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:1rem}
+.month-row{display:flex;gap:0;margin-bottom:12px}
+.month-header{width:80px;font-size:12px;color:var(--text3);padding-top:6px;flex-shrink:0;font-weight:500}
+.month-comps{flex:1;display:flex;flex-wrap:wrap;gap:4px}
+.timeline-chip{padding:3px 8px;border-radius:6px;font-size:11px;cursor:pointer;border:1px solid transparent;transition:all .15s;font-weight:500}
+.timeline-chip:hover{opacity:.8}
+
+/* ACTIVE FILTERS */
+.active-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;align-items:center}
+.af-label{font-size:12px;color:var(--text3)}
+.af-tag{padding:4px 10px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:12px;font-size:12px;color:var(--blue2);display:flex;align-items:center;gap:5px;cursor:pointer}
+.af-tag:hover{background:rgba(59,130,246,.2)}
+.af-x{font-size:14px;line-height:1;opacity:.7}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#3a4f6e}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+  .cards-grid{grid-template-columns:1fr}
+  .search-input{width:200px}
+}
+@media(max-width:600px){
+  .header-inner{flex-wrap:wrap;height:auto;padding:.75rem 0}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+}
+
+.section-divider{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin:1.5rem 0 .75rem;padding-left:4px;border-left:3px solid var(--blue);padding-left:10px}
+
+.prize-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:6px;padding:2px 7px;font-size:11px;color:var(--emerald);font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">C</div>
+      <div>
+        <div class="logo-text">Case Competition Atlas</div>
+        <div class="logo-sub">India & Global · 2024–25 Edition</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search competitions, organizers…"/>
+      </div>
+      <div class="view-btns">
+        <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Grid view">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="view-btn" id="listBtn" onclick="setView('list')" title="List view">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+      </div>
+      <button class="bookmark-btn" id="bookmarkFilterBtn" onclick="toggleBookmarkFilter()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        Saved
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-title">Case Competition Atlas</div>
+  <div class="hero-sub">Every major competition you need to know — India & Global. Filter, explore, bookmark, and plan your calendar.</div>
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">—</div>
+      <div class="stat-label">Total Competitions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--emerald)" id="statIndia">—</div>
+      <div class="stat-label">India-Based</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--blue2)" id="statGlobal">—</div>
+      <div class="stat-label">Global</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--purple)" id="statUG">—</div>
+      <div class="stat-label">UG-Eligible</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--amber)" id="statTier1">—</div>
+      <div class="stat-label">Tier 1 (⭐⭐⭐⭐⭐)</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <aside class="sidebar">
+    <div class="filter-section">
+      <div class="filter-title">Region <span class="clear-link" onclick="clearFilter('region')">Clear</span></div>
+      <div class="filter-chips" id="regionFilter">
+        <div class="chip active" data-val="all" onclick="setFilter('region','all',this)">All</div>
+        <div class="chip" data-val="india" onclick="setFilter('region','india',this)">🇮🇳 India</div>
+        <div class="chip" data-val="global" onclick="setFilter('region','global',this)">🌐 Global</div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">Type <span class="clear-link" onclick="clearFilter('comptype')">Clear</span></div>
+      <div class="filter-chips" id="comptypeFilter">
+        <div class="chip active" data-val="all" onclick="setFilter('comptype','all',this)">All</div>
+        <div class="chip" data-val="corporate" onclick="setFilter('comptype','corporate',this)">Corporate</div>
+        <div class="chip" data-val="university" onclick="setFilter('comptype','university',this)">University</div>
+        <div class="chip" data-val="ngo" onclick="setFilter('comptype','ngo',this)">NGO/Social</div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">Category <span class="clear-link" onclick="clearFilter('category')">Clear</span></div>
+      <div class="filter-chips" id="categoryFilter">
+        <div class="chip active" data-val="all" onclick="setFilter('category','all',this)">All</div>
+        <div class="chip cat-consulting" data-val="consulting" onclick="setFilter('category','consulting',this)">Consulting</div>
+        <div class="chip cat-finance" data-val="finance" onclick="setFilter('category','finance',this)">Finance</div>
+        <div class="chip cat-marketing" data-val="marketing" onclick="setFilter('category','marketing',this)">Marketing</div>
+        <div class="chip cat-hr" data-val="hr" onclick="setFilter('category','hr',this)">HR</div>
+        <div class="chip cat-social" data-val="social" onclick="setFilter('category','social',this)">Social Impact</div>
+        <div class="chip cat-technology" data-val="technology" onclick="setFilter('category','technology',this)">Technology</div>
+        <div class="chip cat-general" data-val="general" onclick="setFilter('category','general',this)">General Mgmt</div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">Eligibility <span class="clear-link" onclick="clearFilter('eligibility')">Clear</span></div>
+      <div class="filter-chips" id="eligibilityFilter">
+        <div class="chip active" data-val="all" onclick="setFilter('eligibility','all',this)">All</div>
+        <div class="chip" data-val="ug" onclick="setFilter('eligibility','ug',this)">Undergrad (UG)</div>
+        <div class="chip" data-val="pg" onclick="setFilter('eligibility','pg',this)">Postgrad/MBA</div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">Difficulty <span class="clear-link" onclick="clearFilter('difficulty')">Clear</span></div>
+      <div class="filter-chips" id="difficultyFilter">
+        <div class="chip active" data-val="all" onclick="setFilter('difficulty','all',this)">All</div>
+        <div class="chip" data-val="high" onclick="setFilter('difficulty','high',this)">🔴 High</div>
+        <div class="chip" data-val="medium" onclick="setFilter('difficulty','medium',this)">🟡 Medium</div>
+        <div class="chip" data-val="low" onclick="setFilter('difficulty','low',this)">🟢 Entry Level</div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">Month <span class="clear-link" onclick="clearFilter('month')">Clear</span></div>
+      <div class="month-timeline" id="monthFilter">
+        <div class="month-box" data-val="1" onclick="setFilter('month','1',this)">Jan</div>
+        <div class="month-box" data-val="2" onclick="setFilter('month','2',this)">Feb</div>
+        <div class="month-box" data-val="3" onclick="setFilter('month','3',this)">Mar</div>
+        <div class="month-box" data-val="4" onclick="setFilter('month','4',this)">Apr</div>
+        <div class="month-box" data-val="5" onclick="setFilter('month','5',this)">May</div>
+        <div class="month-box" data-val="6" onclick="setFilter('month','6',this)">Jun</div>
+        <div class="month-box" data-val="7" onclick="setFilter('month','7',this)">Jul</div>
+        <div class="month-box" data-val="8" onclick="setFilter('month','8',this)">Aug</div>
+        <div class="month-box" data-val="9" onclick="setFilter('month','9',this)">Sep</div>
+        <div class="month-box" data-val="10" onclick="setFilter('month','10',this)">Oct</div>
+        <div class="month-box" data-val="11" onclick="setFilter('month','11',this)">Nov</div>
+        <div class="month-box" data-val="12" onclick="setFilter('month','12',this)">Dec</div>
+      </div>
+    </div>
+  </aside>
+
+  <div>
+    <div id="activeFiltersWrap"></div>
+    <div class="sort-row">
+      <span class="sort-label">Sort by:</span>
+      <select class="sort-select" id="sortSelect" onchange="renderCards()">
+        <option value="prestige">Prestige (High → Low)</option>
+        <option value="name">Name (A → Z)</option>
+        <option value="month">Month (Earliest first)</option>
+        <option value="difficulty">Difficulty (High → Low)</option>
+      </select>
+    </div>
+    <div class="result-count" id="resultCount"></div>
+    <div id="cardsContainer"></div>
+  </div>
+</div>
+
+<script>
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const competitions = [
+/* ======================================================
+   GLOBAL CORPORATE — CONSULTING & STRATEGY
+====================================================== */
+{id:1,name:"BCG Strategy Challenge",organizer:"Boston Consulting Group (BCG)",type:"corporate",region:"global",categories:["consulting","strategy"],eligibility:["ug","pg","mba"],teamSize:"3–4",months:[8,9,10],timeline:"Aug – Oct",prize:"$10,000+ (varies by region)",prestige:5,difficulty:"high",
+description:"One of the most prestigious consulting case competitions globally. BCG invites top students to diagnose complex business problems for real clients across industries. The India chapter is extremely competitive.",
+rounds:["Online registration & case submission","Video presentation round","Campus finals","National/Regional finals","Global finals (select teams)"],
+tips:"BCG favors the hypothesis-driven approach. State your answer first, then support it. Practice structuring under 10-minute time pressure. Study BCG Perspectives reports to sound industry-aware. Strong data visualization in slides wins rounds.",
+website:"https://careers.bcg.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:2,name:"McKinsey Problem Solving Challenge",organizer:"McKinsey & Company",type:"corporate",region:"global",categories:["consulting","strategy"],eligibility:["ug","pg","mba"],teamSize:"3–5",months:[9,10,11],timeline:"Sep – Nov",prize:"McKinsey fast-track interview + prizes",prestige:5,difficulty:"high",
+description:"McKinsey's flagship campus competition where teams solve real client problems in sustainability, healthcare, education, or finance. India has separate rounds hosted by McKinsey India offices.",
+rounds:["Online registration","Written case analysis (48 hrs)","Presentation to McKinsey panel","Regional finals","Final round (shortlisted teams)"],
+tips:"McKinsey rewards MECE thinking and clear storytelling. The 'So What' of every slide matters. Read McKinsey Global Institute reports for context. Use the 'Pyramid Principle' structure in your deck.",
+website:"https://www.mckinsey.com/careers",eligibleForVanshie:true,indiaActive:true},
+
+{id:3,name:"Bain BOCCF (Bain Global Case Competition)",organizer:"Bain & Company",type:"corporate",region:"global",categories:["consulting","strategy"],eligibility:["ug","pg","mba"],teamSize:"3–4",months:[9,10],timeline:"Sep – Oct",prize:"Prizes + internship consideration",prestige:5,difficulty:"high",
+description:"Bain's global case competition focuses on strategy and operations challenges. Bain India chapter hosts separate rounds. Known for its collaborative judging style — judges engage with teams mid-presentation.",
+rounds:["Case registration online","Written analysis round","Presentation round (campus)","National semi-finals","National finals"],
+tips:"Bain judges love a strong narrative arc. Don't just analyze — recommend boldly and defend your recommendation. Practice Q&A extensively — Bain judges probe hard. Stick to max 3 key recommendations.",
+website:"https://www.bain.com/careers",eligibleForVanshie:true,indiaActive:true},
+
+{id:4,name:"Deloitte Global Case Competition",organizer:"Deloitte",type:"corporate",region:"global",categories:["consulting","general"],eligibility:["pg","mba"],teamSize:"4",months:[1,2,3],timeline:"Jan – Mar",prize:"$50,000 (global winner)",prestige:4,difficulty:"high",
+description:"Deloitte's annual global competition invites MBA and postgrad students to solve complex cross-functional business challenges. The Deloitte India chapter often runs parallel competitions open to undergrad students through Deloitte campus programs.",
+rounds:["National online qualifier","Campus presentation round","Country finals","Global finals (Toronto)"],
+tips:"Deloitte looks for cross-functional thinking — connect strategy, finance, and ops. Avoid siloed thinking. Strong financial modeling in slides differentiates top teams.",
+website:"https://www2.deloitte.com/global/en/pages/careers/articles/case-competition.html",eligibleForVanshie:false,indiaActive:true},
+
+{id:5,name:"EY NextWave Case Competition",organizer:"Ernst & Young (EY)",type:"corporate",region:"global",categories:["consulting","finance"],eligibility:["ug","pg","mba"],teamSize:"3–4",months:[2,3,4],timeline:"Feb – Apr",prize:"Prizes + internship fast-track",prestige:4,difficulty:"medium",
+description:"EY's competition challenges students to develop innovative solutions to real-world business problems in domains like ESG, digital transformation, and financial advisory. Strong campus presence across India, including DU colleges.",
+rounds:["Online application & case study","Campus presentation","Regional selection","National finals"],
+tips:"EY NextWave rewards innovative, technology-forward thinking. Bring in digital transformation angles. Understand EY's service lines (assurance, tax, advisory) to contextualize your solution.",
+website:"https://www.ey.com/en_in/careers",eligibleForVanshie:true,indiaActive:true},
+
+{id:6,name:"KPMG Global Tax and Business Case Challenge",organizer:"KPMG",type:"corporate",region:"global",categories:["finance","consulting"],eligibility:["ug","pg","mba"],teamSize:"3–4",months:[3,4,5],timeline:"Mar – May",prize:"International travel + prizes",prestige:4,difficulty:"medium",
+description:"KPMG's competition asks teams to solve business problems with an emphasis on financial strategy, risk advisory, and tax. The India leg is quite active with multiple campus visits.",
+rounds:["Written case submission","Regional presentation","National finals","International finals (select)"],
+tips:"KPMG values risk and regulatory awareness. Frame your solution with 'what could go wrong?' Consider tax implications of any business decision you recommend. Structured financial models earn extra points.",
+website:"https://home.kpmg/in/en/home/careers.html",eligibleForVanshie:true,indiaActive:true},
+
+{id:7,name:"PwC Global Case Competition",organizer:"PricewaterhouseCoopers (PwC)",type:"corporate",region:"global",categories:["consulting","finance"],eligibility:["ug","pg","mba"],teamSize:"3–4",months:[10,11,12],timeline:"Oct – Dec",prize:"Prizes + PwC mentorship",prestige:4,difficulty:"medium",
+description:"PwC's competition challenges students to solve multifaceted business issues, often touching ESG, digital trust, or M&A strategy. PwC India runs separate campus competitions and a national-level challenge.",
+rounds:["Application and online qualifier","Presentation at regional office","National finals"],
+tips:"PwC judges look for ethical business thinking alongside strategy. ESG and sustainability integration in your recommendation goes a long way. Know PwC's 'Trust in the Digital Age' framework.",
+website:"https://www.pwc.in/careers.html",eligibleForVanshie:true,indiaActive:true},
+
+{id:8,name:"Oliver Wyman Campus Challenge",organizer:"Oliver Wyman",type:"corporate",region:"global",categories:["consulting","strategy"],eligibility:["ug","pg","mba"],teamSize:"2–4",months:[9,10],timeline:"Sep – Nov",prize:"$10,000+ (varies)",prestige:4,difficulty:"high",
+description:"Oliver Wyman's boutique consulting competition focusing on financial services, automotive, or retail sectors. Less known but extremely prestigious — judges are OW senior partners. Not very active in India yet, but accessible online.",
+rounds:["Online case submission","Video case presentation","Global finalist round"],
+tips:"Oliver Wyman cases often involve financial sector complexity. Know basic bank balance sheet structure, insurance underwriting, or automotive value chains depending on the year's theme.",
+website:"https://www.oliverwyman.com/careers/campus-competitions.html",eligibleForVanshie:true,indiaActive:false},
+
+{id:9,name:"Roland Berger Strategy Competition",organizer:"Roland Berger",type:"corporate",region:"global",categories:["consulting","strategy"],eligibility:["pg","mba"],teamSize:"3–4",months:[2,3],timeline:"Feb – Apr",prize:"€10,000 (global winner)",prestige:4,difficulty:"high",
+description:"Roland Berger's annual global competition for management students on a theme like digital transformation, sustainability, or urban mobility. Not very active in India, but accessible online to international participants.",
+rounds:["Online application & written proposal","Video/online presentation","Global finals in Munich/Berlin"],
+tips:"Roland Berger is European-styled — expect rigorous quantitative modeling and formal slide decks. German precision in recommendations is valued. Cite hard numbers whenever possible.",
+website:"https://www.rolandberger.com/en/Insights/Publications/Strategy-Competition.html",eligibleForVanshie:false,indiaActive:false},
+
+/* ======================================================
+   GLOBAL CORPORATE — MARKETING & CONSUMER
+====================================================== */
+{id:10,name:"L'Oréal Brandstorm",organizer:"L'Oréal",type:"corporate",region:"global",categories:["marketing"],eligibility:["ug","pg","mba"],teamSize:"3",months:[1,2,3,4],timeline:"Jan – Apr (Global finals May)",prize:"Global travel + career opportunities",prestige:5,difficulty:"medium",
+description:"The world's most famous marketing competition. Teams create a new product/brand innovation for a specific L'Oréal brand. Running for 30+ years with 60+ countries participating. L'Oréal India chapter is extremely active.",
+rounds:["Online registration & project submission","Campus/Regional judging","India national finals","Global finals in Paris"],
+tips:"Focus on consumer insight — L'Oréal cares deeply about the 'why' behind your product. Your pitch needs a viral marketing angle. Know the brand you're pitching for (Maybelline vs Lancôme vs Kiehl's are very different audiences). The P&L viability matters for finalists.",
+website:"https://www.loreal.com/en/articles/commitments/brandstorm/",eligibleForVanshie:true,indiaActive:true},
+
+{id:11,name:"P&G CEO Challenge",organizer:"Procter & Gamble (P&G)",type:"corporate",region:"global",categories:["marketing","strategy"],eligibility:["ug","pg","mba"],teamSize:"2–3",months:[10,11,12],timeline:"Oct – Dec",prize:"Prizes + P&G fast-track hiring",prestige:4,difficulty:"medium",
+description:"P&G's flagship competition asks students to 'Think like a CEO' and develop go-to-market strategies for P&G brands (Ariel, Pampers, Gillette). India leg hosted through P&G campus visits.",
+rounds:["Online registration & case","Campus presentation","National finalist presentation"],
+tips:"P&G loves consumer-centric thinking. Always start with the consumer — who are they, what do they need, what are their barriers? Financial feasibility (ROI on marketing spend) is expected from finalists.",
+website:"https://www.pg.com/en_IN/",eligibleForVanshie:true,indiaActive:true},
+
+{id:12,name:"Unilever Future Leaders League (UFLP Challenge)",organizer:"Unilever",type:"corporate",region:"global",categories:["marketing","strategy","hr"],eligibility:["ug","pg","mba"],teamSize:"3",months:[9,10,11],timeline:"Sep – Nov",prize:"Prizes + UFLP program consideration",prestige:4,difficulty:"medium",
+description:"Unilever's global business competition for students to solve real sustainability + business challenges across FMCG domains. Covers marketing, supply chain, finance, and HR functional areas.",
+rounds:["Online registration & qualifier","Campus case presentation","National finals","Global finals"],
+tips:"Unilever is highly ESG-focused. Every recommendation must show positive sustainability impact alongside commercial viability. Know Unilever's Sustainable Living Plan.",
+website:"https://careers.unilever.com/future-leaders",eligibleForVanshie:true,indiaActive:true},
+
+{id:13,name:"AB InBev Global Management Trainee (GMT Challenge)",organizer:"Anheuser-Busch InBev",type:"corporate",region:"global",categories:["marketing","strategy"],eligibility:["ug","pg","mba"],teamSize:"3–4",months:[8,9,10],timeline:"Aug – Oct",prize:"Prizes + GMT consideration",prestige:4,difficulty:"medium",
+description:"AB InBev's global business challenge where teams solve FMCG, distribution, or brand strategy problems for beer brands like Budweiser, Corona, Stella Artois. India chapter active.",
+rounds:["Online case submission","Campus presentation","National finals","Global finals"],
+tips:"AB InBev is numbers-driven. Back every recommendation with revenue and volume projections. Channel strategy (on-premise vs off-premise) is often central to cases.",
+website:"https://www.ab-inbev.com/careers",eligibleForVanshie:true,indiaActive:true},
+
+/* ======================================================
+   GLOBAL CORPORATE — FINANCE
+====================================================== */
+{id:14,name:"CFA Institute Research Challenge",organizer:"CFA Institute",type:"corporate",region:"global",categories:["finance"],eligibility:["ug","pg"],teamSize:"3–5",months:[9,10,11,12,1,2,3],timeline:"Oct – Mar (multi-round)",prize:"Trophy + CFA recognition",prestige:5,difficulty:"high",
+description:"The gold standard of equity research competitions. Teams analyze a publicly listed company and produce a full equity research report with a buy/hold/sell recommendation. India has extremely active city-level chapters (Delhi, Mumbai, Bangalore). As a BCom student this is one of the most career-defining competitions you can win.",
+rounds:["Team registration with local CFA chapter","Research report submission","Local round presentation","Regional round","Global finals"],
+tips:"Your report is judged like a real analyst report. Quality of financial model (DCF + comps) is critical. Understand the company's competitive moat, not just numbers. Practice defending your recommendation under hostile Q&A. Strong writing in the report itself matters.",
+website:"https://www.cfainstitute.org/programs/research-challenge",eligibleForVanshie:true,indiaActive:true},
+
+{id:15,name:"Rotman International Trading Competition (RITC)",organizer:"University of Toronto (Rotman School)",type:"university",region:"global",categories:["finance"],eligibility:["ug","pg","mba"],teamSize:"6",months:[2],timeline:"February",prize:"$20,000+ (prize pool)",prestige:5,difficulty:"high",
+description:"The world's most prestigious trading simulation competition. Teams trade equities, commodities, derivatives, and algorithmic markets in a real-time simulation. Top teams from Indian institutions (IIMs, IITs) have competed. Primarily for finance-specialized students.",
+rounds:["Team application","Virtual qualifier (algorithmic)","In-person finals in Toronto"],
+tips:"You need strong derivatives and options theory knowledge. At least one quant-focused team member is essential. Understanding market microstructure and liquidity gives a massive edge.",
+website:"https://www.rotman.utoronto.ca/FacultyAndResearch/ResearchCentres/FinancialMarketsLab/Competitions/RITC",eligibleForVanshie:false,indiaActive:false},
+
+{id:16,name:"Goldman Sachs Global Campus Challenge",organizer:"Goldman Sachs",type:"corporate",region:"global",categories:["finance","strategy"],eligibility:["ug","pg"],teamSize:"3–4",months:[10,11],timeline:"Oct – Nov",prize:"Internship fast-track + prizes",prestige:5,difficulty:"high",
+description:"Goldman Sachs invites campus teams to analyze macro or sector-specific investment themes. The India desk runs dedicated programs via GS campus ambassadors. As a DU student with finance interest, this is highly relevant.",
+rounds:["Campus registration","Written investment thesis","Presentation to GS analysts","Finals at GS office"],
+tips:"GS cases are investment-thesis driven. Know how to build a quick investment case: market TAM, competitive dynamics, key risks, entry/exit multiple. Macro awareness (RBI policy, Fed rates) is tested.",
+website:"https://www.goldmansachs.com/careers",eligibleForVanshie:true,indiaActive:true},
+
+{id:17,name:"JP Morgan Global Finance Challenge",organizer:"JPMorgan Chase & Co.",type:"corporate",region:"global",categories:["finance","consulting"],eligibility:["ug","pg"],teamSize:"3–4",months:[9,10],timeline:"Sep – Oct",prize:"Internship consideration + prizes",prestige:4,difficulty:"high",
+description:"JPMorgan's business and finance challenge covering investment banking, asset management, or fintech themes. India division runs active campus programs across top colleges including DU.",
+rounds:["Online registration & screening","Case study submission","Regional presentation","Finals"],
+tips:"JP Morgan values financial rigor — know how to read income statements and do quick back-of-envelope valuations. For IB themes, understand deal structures and synergy calculations.",
+website:"https://careers.jpmorgan.com/us/en/students",eligibleForVanshie:true,indiaActive:true},
+
+{id:18,name:"Morgan Stanley Campus Solutions Challenge",organizer:"Morgan Stanley",type:"corporate",region:"global",categories:["finance"],eligibility:["ug","pg"],teamSize:"3–4",months:[11,12],timeline:"Nov – Jan",prize:"Morgan Stanley mentorship + prizes",prestige:4,difficulty:"high",
+description:"Morgan Stanley's challenge for finance and management students covering wealth management, investment banking, and markets. India division runs campus programs.",
+rounds:["Campus registration","Case analysis round","Finals presentation"],
+tips:"Focus on wealth management or IB depending on the theme. Know basic financial instruments and portfolio theory for wealth management themes. Morgan Stanley values client-centric thinking.",
+website:"https://www.morganstanley.com/people-opportunities/students-graduates",eligibleForVanshie:true,indiaActive:true},
+
+/* ======================================================
+   GLOBAL — SOCIAL IMPACT & ENTREPRENEURSHIP
+====================================================== */
+{id:19,name:"Hult Prize",organizer:"Hult Prize Foundation",type:"ngo",region:"global",categories:["social","strategy"],eligibility:["ug","pg","mba"],teamSize:"4",months:[9,10,11,12,1,2,3,4,5,6],timeline:"Sep – Jun (year-long)",prize:"$1,000,000 (grand prize)",prestige:5,difficulty:"high",
+description:"The world's largest social enterprise competition. Teams pitch a business that solves a UN global challenge (each year has a theme). SRCC hosts its own on-campus Hult Prize chapter. This is one of the most prestigious competitions you can participate in as a UG student.",
+rounds:["On-campus round (hosted at SRCC/DU)","Regional summit (global cities)","Global accelerator program","World final (UN HQ, NYC)"],
+tips:"The judges want a real, scalable business — not an NGO. Your unit economics must work at scale. Impact metrics (lives touched, CO2 reduced) must be quantified. Practice pitching to hostile VCs, not just NGO workers.",
+website:"https://hultprize.org",eligibleForVanshie:true,indiaActive:true},
+
+{id:20,name:"Enactus National Exposition",organizer:"Enactus India",type:"ngo",region:"india",categories:["social","strategy"],eligibility:["ug"],teamSize:"varies",months:[3,4],timeline:"Mar – Apr",prize:"National trophy + global exposure",prestige:4,difficulty:"medium",
+description:"Enactus is a global student organization where teams create community development projects. The India National Exposition is held annually. SRCC has a strong Enactus team. Winning at nationals leads to the Enactus World Cup. HR and community engagement are central.",
+rounds:["In-college project development (year-long)","Regional rounds","National Exposition","World Cup (if India wins)"],
+tips:"Enactus judges want sustainable impact and student leadership, not just a good deck. Document your project metrics rigorously (beneficiaries, income change, environmental impact). The 'Enactus format' presentation is unique — learn it early.",
+website:"https://enactus.org/country/india/",eligibleForVanshie:true,indiaActive:true},
+
+{id:21,name:"Social Alpha Innovation Challenge",organizer:"Social Alpha (Tata Trusts)",type:"ngo",region:"india",categories:["social","technology"],eligibility:["ug","pg"],teamSize:"2–4",months:[6,7,8],timeline:"Jun – Aug",prize:"Incubation support + funding",prestige:3,difficulty:"medium",
+description:"Social Alpha, backed by Tata Trusts, runs innovation challenges for solutions in health, agriculture, energy, and education. Focused on India's underserved populations.",
+rounds:["Online application","Prototype stage","Jury evaluation","Cohort selection"],
+tips:"Social Alpha wants market-ready ideas, not just concepts. Show that you've spoken to real beneficiaries. A basic working prototype or pilot data dramatically strengthens your application.",
+website:"https://socialalpha.org",eligibleForVanshie:true,indiaActive:true},
+
+/* ======================================================
+   GLOBAL — UNIVERSITY B-SCHOOL
+====================================================== */
+{id:22,name:"McGill International Case Competition (MICC)",organizer:"McGill University, Desautels",type:"university",region:"global",categories:["consulting","strategy","general"],eligibility:["ug","pg","mba"],teamSize:"4",months:[1],timeline:"January",prize:"Trophy + prestige",prestige:5,difficulty:"high",
+description:"One of the world's most prestigious open case competitions, held every January in Montreal. Indian teams from IIMs and top institutions have participated. Incredibly competitive — teams face 10 live cases across multiple disciplines. A genuine career gold medal.",
+rounds:["Application & team registration","Multiple live case rounds (all judged same day)","Finals"],
+tips:"MICC judges on speed, structure, and delivery. You'll have 20 minutes to prepare a 10-minute presentation. Practice '20-minute cases' obsessively. Do not over-structure; judges want crisp insight over framework dumps.",
+website:"https://micc.mcgill.ca",eligibleForVanshie:true,indiaActive:false},
+
+{id:23,name:"Ivey International Case Competition (ICC)",organizer:"Ivey Business School, Western University",type:"university",region:"global",categories:["consulting","general","strategy"],eligibility:["ug","pg","mba"],teamSize:"4",months:[11],timeline:"November",prize:"Trophy + prestige",prestige:5,difficulty:"high",
+description:"The Ivey ICC is one of the oldest and most respected case competitions globally. Held in London, Ontario, Canada. IIM teams have been regular competitors. Cases span 8+ business disciplines.",
+rounds:["Application & team selection","Multiple rounds across disciplines","Preliminary rounds","Finals"],
+tips:"Ivey ICC rewards well-rounded teams. Each member must be able to lead in their specialty. The opening framework in each case matters disproportionately — nail it in the first 5 minutes of prep.",
+website:"https://www.ivey.uwo.ca/programs/hba/student-experience/ivey-international-case-competition/",eligibleForVanshie:false,indiaActive:false},
+
+{id:24,name:"Harvard New Venture Competition",organizer:"Harvard Business School",type:"university",region:"global",categories:["strategy","general"],eligibility:["pg","mba"],teamSize:"3–5",months:[2,3],timeline:"Feb – Apr",prize:"$150,000+ (prize pool)",prestige:5,difficulty:"high",
+description:"HBS's flagship entrepreneurship and new venture competition. While primarily for Harvard students, the Social Enterprise Track is open to external teams from top global institutions. Some Indian MBA teams have participated.",
+rounds:["Written submission","Semifinal pitch","Finals"],
+tips:"Harvard judges want big markets and big ambition. Show a genuinely novel insight about the market. Financial projections must be bottom-up, not top-down. Competitive defensibility is heavily graded.",
+website:"https://www.hbs.edu/newventurecompetition",eligibleForVanshie:false,indiaActive:false},
+
+{id:25,name:"Global Management Challenge (GMC)",organizer:"GMC (Global)",type:"university",region:"global",categories:["strategy","general"],eligibility:["ug","pg","mba"],teamSize:"3–5",months:[10,11,12,1,2,3],timeline:"Oct – Mar",prize:"Trophy + international finals",prestige:4,difficulty:"medium",
+description:"The world's largest business simulation competition. Teams manage a virtual company through strategic decisions over multiple rounds. India has a very active chapter with college-level competitions feeding into nationals.",
+rounds:["National qualifier rounds (simulation)","Semi-finals","National finals","International finals"],
+tips:"GMC is a management simulation — balanced scorecard thinking is essential. Don't over-invest in one dimension (marketing OR R&D). Your financial ratios (ROE, EBIT) determine your ranking alongside the simulation metrics.",
+website:"https://www.globalmanagementchallenge.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:26,name:"NUS Asian Business Case Competition (ABCC)",organizer:"NUS Business School, Singapore",type:"university",region:"global",categories:["consulting","strategy"],eligibility:["ug","pg"],teamSize:"4",months:[7,8],timeline:"Jul – Aug",prize:"S$10,000+ (prize pool)",prestige:4,difficulty:"high",
+description:"The leading case competition for Asian business students. Teams tackle complex Asian business scenarios. Indian IIM and top college teams have historically competed strongly.",
+rounds:["Application & team selection","Preliminary rounds","Semi-finals","Grand finals in Singapore"],
+tips:"ABCC cases are heavy on Asian market context — know the nuances of China, Southeast Asia, and India's emerging markets. Cross-border regulatory complexity often features in cases.",
+website:"https://abcc.nus.edu.sg",eligibleForVanshie:false,indiaActive:false},
+
+{id:27,name:"Queen's Business Competition (QBC)",organizer:"Queen's University, Smith School",type:"university",region:"global",categories:["consulting","general","strategy"],eligibility:["ug"],teamSize:"4",months:[1,2],timeline:"January – February",prize:"$15,000+ (prize pool)",prestige:4,difficulty:"high",
+description:"QBC is specifically for undergraduate business students — one of the largest of its kind globally. Over 60 universities participate. This is one of the most accessible top-tier global competitions for UG students like yourself at SRCC.",
+rounds:["Application & team submission","Multiple round-robin case sessions","Finals"],
+tips:"QBC rewards confident, concise delivery. Each case gets 30 minutes of prep. Build a team where members have clearly delineated roles. A strong opener and a clear recommendation close wins rounds.",
+website:"https://qbc.club.queensu.ca",eligibleForVanshie:true,indiaActive:false},
+
+{id:28,name:"Sauder Business Case Competition (UBC)",organizer:"Sauder School, University of British Columbia",type:"university",region:"global",categories:["consulting","general"],eligibility:["ug"],teamSize:"4",months:[1],timeline:"January",prize:"CAD 10,000+",prestige:4,difficulty:"high",
+description:"UBC's undergraduate case competition, open to international teams. A top destination for ambitious UG case competitors. Several Indian college teams have participated online in recent editions.",
+rounds:["Online application","Case rounds (across multiple disciplines)","Finals"],
+tips:"Sauder cases often have a Canadian/Pacific Rim business context. Be prepared for cases in natural resources, tech, or retail that are unique to North American markets.",
+website:"https://sbcc.ubyssey.ca",eligibleForVanshie:true,indiaActive:false},
+
+/* ======================================================
+   INDIA — IIM & TOP B-SCHOOLS
+====================================================== */
+{id:29,name:"Confluence — IIM Ahmedabad",organizer:"IIM Ahmedabad (IIMA)",type:"university",region:"india",categories:["consulting","general","strategy"],eligibility:["ug","pg","mba"],teamSize:"2–4",months:[1,2],timeline:"Jan – Feb",prize:"₹1 lakh+ (various events)",prestige:5,difficulty:"high",
+description:"IIMA's annual management fest — the most prestigious business festival in India. Confluence hosts multiple events including management case competitions, quizzes, and simulations. Winning at Confluence is a landmark for any Indian management student.",
+rounds:["Online pre-qualifier for select events","Campus-level entries","Finals at IIMA campus in Ahmedabad"],
+tips:"IIMA judges expect MBA-level rigor from participants. Read HBR cases before competing. Keep your recommendation financially grounded. The campus atmosphere is electric — manage your nerves.",
+website:"https://confluence.iima.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:30,name:"Unmaad — IIM Bangalore",organizer:"IIM Bangalore (IIMB)",type:"university",region:"india",categories:["consulting","marketing","finance","general"],eligibility:["ug","pg","mba"],teamSize:"varies by event",months:[1,2],timeline:"Jan – Feb",prize:"₹50,000–₹2 lakh (across events)",prestige:5,difficulty:"high",
+description:"IIMB's annual cultural and management festival. Home to marquee competitions including Marquee (general management case), Spectra (marketing), and Finopoly (finance). Open to external participants.",
+rounds:["Online qualifier for specific events","Shortlisted teams invited to campus","Finals at IIMB Bangalore"],
+tips:"IIMB competitions are known for creative case formats — expect unconventional problem framing. Read about IIMB's incubation ecosystem (NSRCEL) for entrepreneurship-themed cases.",
+website:"https://unmaad.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:31,name:"Carpe Diem — IIM Calcutta",organizer:"IIM Calcutta (IIMC)",type:"university",region:"india",categories:["consulting","general","strategy"],eligibility:["ug","pg","mba"],teamSize:"2–3",months:[9,10],timeline:"Sep – Oct",prize:"₹50,000+",prestige:5,difficulty:"high",
+description:"IIM Calcutta's flagship management fest featuring case study events, finance challenges, and HR competitions. Highly regarded in eastern India and among the older and more traditional IIM fests.",
+rounds:["Online qualifier","Shortlisted to IIMC campus","Finals"],
+tips:"IIMC cases often have a traditional finance or operations flavor. Strong quantitative grounding helps. Calcutta has a strong culture of academic rigor — your analysis depth matters more here than style.",
+website:"https://carpediem.iimcal.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:32,name:"Kaizen — IIM Calcutta (Finance)",organizer:"Finance Club, IIM Calcutta",type:"university",region:"india",categories:["finance"],eligibility:["ug","pg"],teamSize:"2–3",months:[10,11],timeline:"Oct – Nov",prize:"₹30,000+",prestige:4,difficulty:"high",
+description:"IIM Calcutta's dedicated finance competition run by the Finance & Investment Club. Cases involve M&A structuring, equity research, valuation, or macro analysis. One of the best finance-specific competitions in India.",
+rounds:["Online qualifier (financial aptitude + case)","Semi-finals","Finals at IIMC campus"],
+tips:"Kaizen tests real financial skills. Build a clean DCF model. Know LBO basics, comparable company analysis, and precedent transactions. Practice valuing a mid-cap Indian company from scratch.",
+website:"https://finclub.iimcal.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:33,name:"Manfest-Varchasva — IIM Lucknow",organizer:"IIM Lucknow (IIML)",type:"university",region:"india",categories:["consulting","marketing","hr","general"],eligibility:["ug","pg","mba"],teamSize:"varies",months:[11,12],timeline:"Nov – Dec",prize:"₹1 lakh+ (combined)",prestige:4,difficulty:"medium",
+description:"IIML's annual management & cultural festival featuring competitions across marketing (Varchasva), strategy (Manfest), HR (SummerHR), and finance. One of the highest-footfall IIM fests in India.",
+rounds:["Online qualifier","Shortlisted teams travel to IIML Lucknow","Finals"],
+tips:"IIML competitions are slightly more accessible than IIMA/IIMB for UG students. Know your functional area well and practice case presentation delivery. The HR competition (SummerHR) is especially strong given your HRDC background.",
+website:"https://manfestvarchasva.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:34,name:"Iris — IIM Indore",organizer:"IIM Indore",type:"university",region:"india",categories:["consulting","general","marketing"],eligibility:["ug","pg","mba"],teamSize:"2–3",months:[1,2,3],timeline:"Feb – Mar",prize:"₹50,000+",prestige:4,difficulty:"medium",
+description:"IIM Indore's annual management fest. Iris features events including the main strategy case competition, marketing challenge, and sports management cases. IIML has grown in prestige significantly in recent years.",
+rounds:["Online qualifier","Campus finals at IIM Indore"],
+tips:"IIM Indore cases often have a practical, India-grounded context. Strong cultural intelligence about semi-urban India helps. Focus on implementation feasibility, not just strategy.",
+website:"https://irisiimiindore.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:35,name:"Backwaters — IIM Kozhikode",organizer:"IIM Kozhikode (IIMK)",type:"university",region:"india",categories:["consulting","general","marketing"],eligibility:["ug","pg","mba"],teamSize:"2–3",months:[10,11],timeline:"Oct – Nov",prize:"₹40,000+",prestige:4,difficulty:"medium",
+description:"IIMK's annual management fest held on its spectacular hilltop campus. Known for its warm hospitality and diverse event portfolio including strategy, marketing, and HR competitions.",
+rounds:["Online qualifier","Finals at Kozhikode campus"],
+tips:"IIMK appreciates Kerala's unique business context — knowledge economy, cooperative sector, remittances. Weave in relevant local context where applicable. Judges value original framing.",
+website:"https://backwaters.iimk.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:36,name:"Symbiosis Hues (SCC) — Symbiosis",organizer:"Symbiosis International University",type:"university",region:"india",categories:["consulting","hr","general"],eligibility:["ug","pg"],teamSize:"2–3",months:[1,2,3],timeline:"Jan – Mar",prize:"₹25,000+",prestige:3,difficulty:"medium",
+description:"Symbiosis's management competitions are accessible, well-organized, and draw strong participation from Western India. SCMHRD and SIBM host separate competitions. Good starting point for SRCC students to build competition experience.",
+rounds:["Online qualifier","Finals at Symbiosis campus, Pune"],
+tips:"Symbiosis cases are slightly more structured and accessible. Focus on neat presentation and clear recommendation. Good for first-time competition participants to build confidence.",
+website:"https://www.siu.edu.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:37,name:"Ensemble — XLRI Jamshedpur",organizer:"XLRI Xavier School of Management",type:"university",region:"india",categories:["hr","consulting","general"],eligibility:["pg","mba"],teamSize:"2–3",months:[2,3],timeline:"Feb – Mar",prize:"₹50,000+",prestige:4,difficulty:"medium",
+description:"XLRI's flagship management fest. Ensemble is known especially for its HR and OB (organizational behavior) focused competitions — XLRI is India's best HR school. Also includes marketing and strategy events.",
+rounds:["Online qualifier","Finals at XLRI Jamshedpur campus"],
+tips:"XLRI HR competitions are the most credible HR competitions in India. Deep knowledge of OB theories (Herzberg, Maslow, JD-R model) is an advantage. Given your HRDC SRCC role, this is a natural fit.",
+website:"https://ensemble.xlri.ac.in",eligibleForVanshie:false,indiaActive:true},
+
+{id:38,name:"Imperium — MDI Gurgaon",organizer:"Management Development Institute (MDI)",type:"university",region:"india",categories:["consulting","general","hr"],eligibility:["pg","mba"],teamSize:"2–3",months:[11,12],timeline:"Nov – Dec",prize:"₹40,000+",prestige:4,difficulty:"medium",
+description:"MDI Gurgaon's annual management competition. Given MDI's proximity to Delhi and strong corporate connections, Imperium attracts strong corporate jury panels. Primarily postgrad, but some events open to UG.",
+rounds:["Online qualifier","Finals at MDI Gurgaon campus"],
+tips:"MDI cases often have a Gurgaon/NCR corporate context. Cases from consulting, financial services, and real estate sectors feature often. The jury panel tends to be practitioner-heavy.",
+website:"https://mdi.ac.in",eligibleForVanshie:false,indiaActive:true},
+
+{id:39,name:"Momentum — IIFT Delhi",organizer:"Indian Institute of Foreign Trade",type:"university",region:"india",categories:["consulting","finance","general"],eligibility:["ug","pg"],teamSize:"2–3",months:[11,12],timeline:"Nov – Dec",prize:"₹30,000+",prestige:3,difficulty:"medium",
+description:"IIFT's annual fest with a strong focus on international trade, export-import strategy, and global business. Given IIFT's specialization, cases often have a foreign trade angle. Being in Delhi, this is very accessible for SRCC students.",
+rounds:["Online qualifier","Finals at IIFT Delhi campus"],
+tips:"IIFT cases are unique — know India's export policy, FTAs, WTO basics, and international logistics. The trade angle is a differentiator compared to other competitions. Read Economic Times Trade supplement.",
+website:"https://www.iift.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:40,name:"Literati — FMS Delhi",organizer:"Faculty of Management Studies (FMS), DU",type:"university",region:"india",categories:["consulting","general","marketing"],eligibility:["ug","pg"],teamSize:"2–3",months:[1,2],timeline:"Jan – Feb",prize:"₹30,000+",prestige:4,difficulty:"medium",
+description:"FMS Delhi's annual management competition. Being part of Delhi University (like SRCC), FMS Literati is highly accessible. Given FMS's legendary alumni network and location, the jury panel is often outstanding.",
+rounds:["Online qualifier","Finals at FMS North Campus, DU"],
+tips:"FMS is very accessible from SRCC — it's literally next door at North Campus. Know your FMS alumni — they're some of India's most prominent executives. Cases tend to be India-specific and consumer-market focused.",
+website:"https://www.fms.edu",eligibleForVanshie:true,indiaActive:true},
+
+{id:41,name:"Lotus — NMIMS Mumbai",organizer:"NMIMS University",type:"university",region:"india",categories:["consulting","marketing","finance"],eligibility:["pg","mba"],teamSize:"2–3",months:[1,2,3],timeline:"Feb – Mar",prize:"₹40,000+",prestige:3,difficulty:"medium",
+description:"NMIMS's annual management fest with a strong Mumbai corporate flavor. Cases often involve BFSI, consumer brands, and pharmaceutical sectors — Mumbai's core industries.",
+rounds:["Online qualifier","Finals at NMIMS Mumbai campus"],
+tips:"NMIMS cases often require pharma or BFSI sector knowledge. Know basic concepts in insurance, mutual funds, or generic drug market for Mumbai-flavored cases.",
+website:"https://nmims.edu",eligibleForVanshie:false,indiaActive:true},
+
+/* ======================================================
+   INDIA — UNDERGRADUATE & DU COLLEGE COMPETITIONS
+====================================================== */
+{id:42,name:"Crossroads Business Conclave — SRCC",organizer:"Business Conclave, SRCC",type:"university",region:"india",categories:["consulting","general","strategy"],eligibility:["ug"],teamSize:"2–3",months:[9,10],timeline:"Sep – Oct",prize:"Certificates + cash prizes",prestige:3,difficulty:"medium",
+description:"SRCC's flagship business event hosted by the Business Conclave society. Given you're on the Core Team as Junior Coordinator, this is your home ground. A strong performance here directly builds your college reputation and CV.",
+rounds:["Intra-college/open qualifier","Presentation round","Finals"],
+tips:"Use this as your case competition training ground. As a coordinator, also observe how top performers structure their cases — this is rare insider access. Network with the judges who are usually DU faculty and industry practitioners.",
+website:"https://srcc.edu",eligibleForVanshie:true,indiaActive:true},
+
+{id:43,name:"Ventura — SRCC (Entrepreneurship)",organizer:"Entrepreneurship Cell, SRCC",type:"university",region:"india",categories:["strategy","general"],eligibility:["ug"],teamSize:"3–4",months:[10,11],timeline:"Oct – Nov",prize:"Cash prizes + mentorship",prestige:3,difficulty:"medium",
+description:"SRCC's entrepreneurship competition run by the E-Cell. Teams pitch business plans or solve startup strategy problems. Good visibility within the DU ecosystem and among Delhi startup community.",
+rounds:["Idea submission","Campus presentation","Finals"],
+tips:"Ventura rewards bold, implementable ideas. Show market research, not just concept. Customer interviews or basic surveys dramatically strengthen any business plan.",
+website:"https://srcc.edu",eligibleForVanshie:true,indiaActive:true},
+
+{id:44,name:"Nirmaan — SRCC (Social Entrepreneurship)",organizer:"Nirmaan Society, SRCC",type:"university",region:"india",categories:["social","general"],eligibility:["ug"],teamSize:"3–4",months:[11,12],timeline:"Nov – Dec",prize:"Recognition + prizes",prestige:3,difficulty:"low",
+description:"SRCC Nirmaan focuses on social entrepreneurship and community development challenges. Aligns well with your NationBuilding Impact Chapter role. A natural competition to participate in given your civic engagement background.",
+rounds:["Project proposal","Presentation round","Finals"],
+tips:"Nirmaan judges want genuine social insight, not slick decks. Show real community connection. Your NationBuilding work is directly relevant here — use it as evidence.",
+website:"https://srcc.edu",eligibleForVanshie:true,indiaActive:true},
+
+{id:45,name:"Mecca — Hindu College",organizer:"Hindu College, DU",type:"university",region:"india",categories:["consulting","general"],eligibility:["ug"],teamSize:"2–3",months:[9,10],timeline:"Sep – Oct",prize:"Cash prizes",prestige:3,difficulty:"medium",
+description:"Hindu College's annual business and management competition. Highly accessible from SRCC (both on North Campus). Strong inter-DU college competition that's good for building early case competition skills.",
+rounds:["Open registration","Case presentation","Finals"],
+tips:"Hindu College competitions are great early-stage training grounds. Treat every inter-college comp as serious practice for IIM-level competitions later.",
+website:"https://hinducollegedu.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:46,name:"IIT Delhi — Tryst Business Events",organizer:"IIT Delhi",type:"university",region:"india",categories:["consulting","technology","strategy"],eligibility:["ug","pg"],teamSize:"2–4",months:[2,3],timeline:"Feb – Mar",prize:"₹20,000+",prestige:3,difficulty:"medium",
+description:"IIT Delhi's annual technical and cultural festival Tryst includes business events, case competitions, and entrepreneurship challenges. Open to non-IIT students. Good cross-domain exposure as cases often have a tech-business angle.",
+rounds:["Online qualifier","Finals at IIT Delhi campus"],
+tips:"IIT case competitions tend to have a tech or operations angle. Understand basic concepts like unit economics of tech products, SaaS metrics, or supply chain optimization to stay competitive.",
+website:"https://tryst.iitd.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:47,name:"IIT Bombay — Techfest Business Events",organizer:"IIT Bombay",type:"university",region:"india",categories:["technology","strategy","consulting"],eligibility:["ug","pg"],teamSize:"2–3",months:[12,1],timeline:"Dec – Jan",prize:"₹25,000+",prestige:3,difficulty:"medium",
+description:"Asia's largest science and technology festival. Techfest's business competitions draw massive participation. Cases often involve tech-for-impact, startup strategy, or industrial automation.",
+rounds:["Online qualifier","Finals at IIT Bombay, Mumbai"],
+tips:"IIT Bombay cases are heavy on technology-business interface. Know the basics of platforms, network effects, and disruption theory. A clear business model canvas always helps.",
+website:"https://techfest.org",eligibleForVanshie:true,indiaActive:true},
+
+{id:48,name:"BITS Pilani — APOGEE",organizer:"BITS Pilani",type:"university",region:"india",categories:["technology","strategy","general"],eligibility:["ug","pg"],teamSize:"2–3",months:[4,5],timeline:"April – May",prize:"₹20,000+",prestige:3,difficulty:"medium",
+description:"BITS Pilani's annual technical festival. Business events cover management consulting, entrepreneurship, and technology management. Draws pan-India participation including from DU colleges.",
+rounds:["Online qualifier","Finals at BITS Pilani campus (Rajasthan — accessible from Delhi)"],
+tips:"BITS Pilani is only 5 hours from Delhi — physically attending gives you a massive advantage over remote participants. The experience of competing on their campus is worth the trip.",
+website:"https://www.bits-apogee.org",eligibleForVanshie:true,indiaActive:true},
+
+{id:49,name:"MICA Micanvas",organizer:"MICA (Mudra Institute of Communications), Ahmedabad",type:"university",region:"india",categories:["marketing","consulting"],eligibility:["ug","pg"],teamSize:"3",months:[2,3],timeline:"Feb – Mar",prize:"₹30,000+",prestige:3,difficulty:"medium",
+description:"MICA's flagship marketing competition. India's premier marketing communications school hosts a competition focused on brand strategy, integrated marketing communications, and consumer insights. Ideal for those interested in marketing roles.",
+rounds:["Online qualifier (case analysis)","Finals at MICA Ahmedabad"],
+tips:"MICA is obsessed with consumer psychology and brand storytelling. Build your campaign around a sharp, insight-driven 'big idea.' Avoid generic '360-degree marketing' frameworks — they want genuine creative strategy.",
+website:"https://micanvas.micaindia.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:50,name:"Tata Crucible Business Quiz",organizer:"Tata Group (Tata Consultancy Services)",type:"corporate",region:"india",categories:["general","consulting"],eligibility:["ug","pg"],teamSize:"2",months:[6,7,8,9,10],timeline:"Jun – Oct (city rounds)",prize:"₹2 lakh+ (national winner)",prestige:4,difficulty:"medium",
+description:"The most prestigious corporate quiz in India, run by TCS. While a quiz (not a case competition), it tests deep business knowledge — companies, deals, history, and current affairs. Winning at Crucible is highly regarded in corporate India.",
+rounds:["Campus round","City round","National finals"],
+tips:"Crucible is about breadth + depth of business knowledge. Read Economic Times + Business Standard daily. Know major corporate deals, brand histories, startup ecosystems, and Indian conglomerates inside out. Tata Group trivia always appears.",
+website:"https://www.tatacrucible.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:51,name:"Mahindra War Room",organizer:"Mahindra Group",type:"corporate",region:"india",categories:["strategy","general","consulting"],eligibility:["pg","mba"],teamSize:"4",months:[8,9,10],timeline:"Aug – Nov",prize:"₹15 lakh (prize pool) + PPO",prestige:5,difficulty:"high",
+description:"India's most prestigious corporate case competition exclusively for MBA students. Teams solve a live business problem for Mahindra Group (automotive, farm equipment, real estate, tech). Winners often receive PPO (pre-placement offers). The single most coveted MBA case competition in India.",
+rounds:["Online qualifier","Shortlisted: 200 teams","Quarter-finals","Semi-finals (at Mahindra HQ)","Finals (live, with senior Mahindra leadership)"],
+tips:"Mahindra War Room judges are actual Mahindra business leaders, not faculty. Recommendations must be executable within 90 days to be credible. Know Mahindra's diverse businesses deeply. Return on capital and margin improvement are always appreciated.",
+website:"https://www.mahindra.com/mahindra-war-room",eligibleForVanshie:false,indiaActive:true},
+
+{id:52,name:"Godrej LOUD",organizer:"Godrej Group",type:"corporate",region:"india",categories:["strategy","marketing","hr"],eligibility:["pg","mba"],teamSize:"individual",months:[8,9],timeline:"Aug – Sep",prize:"₹5 lakh scholarship + PPO",prestige:4,difficulty:"medium",
+description:"LOUD (Live Out Ur Dream) is Godrej's unique MBA competition where individuals pitch their career dream and how Godrej can help them achieve it. Winner gets a sponsored dream + PPO consideration. Very different from traditional case competitions — it's personal branding meets business.",
+rounds:["Online video application","Shortlisted: campus interview","National finals"],
+tips:"LOUD is about authentic personal storytelling. Don't try to be strategic — be genuinely vulnerable about your dream. Show how Godrej's culture and businesses align with it organically.",
+website:"https://www.godrej.com/godrej-careers/loud",eligibleForVanshie:false,indiaActive:true},
+
+{id:53,name:"AIMA National Management Games",organizer:"All India Management Association (AIMA)",type:"ngo",region:"india",categories:["general","strategy"],eligibility:["ug","pg"],teamSize:"4",months:[9,10,11,12],timeline:"Sep – Dec",prize:"Trophy + AIMA recognition",prestige:3,difficulty:"medium",
+description:"AIMA's annual management simulation game where teams manage virtual companies across strategic decisions. Open to students and even working professionals. Good for resume building and management exposure.",
+rounds:["Registration","Simulation rounds (online)","National finals (in-person)"],
+tips:"AIMA games are simulation-based. Balance sheet management and strategic investment decisions determine rankings. Study basic business simulation frameworks before participating.",
+website:"https://www.aima.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:54,name:"National Finance Olympiad (NFO)",organizer:"National Finance Olympiad Foundation",type:"ngo",region:"india",categories:["finance"],eligibility:["ug"],teamSize:"individual",months:[7,8,9],timeline:"Jul – Sep",prize:"Scholarships + recognition",prestige:3,difficulty:"medium",
+description:"India's national-level finance competition for undergraduate students. Tests knowledge of financial markets, accounting, derivatives, and corporate finance. Relatively new but growing fast in DU college circles.",
+rounds:["Online qualifier","Regional rounds","National finals"],
+tips:"NFO tests both theoretical finance knowledge and application. Study corporate finance fundamentals (NPV, WACC, capital structure) and basic capital market concepts. Given your Finance & Investment Cell ARSD experience, this is tailor-made for you.",
+website:"https://www.nationalfinanceolympiad.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:55,name:"ISB Launchpad — Entrepreneurship",organizer:"Indian School of Business (ISB)",type:"university",region:"india",categories:["strategy","social"],eligibility:["pg","mba"],teamSize:"3–5",months:[1,2],timeline:"Jan – Feb",prize:"₹50,000+ seed funding",prestige:4,difficulty:"high",
+description:"ISB Hyderabad's entrepreneurship competition run by the Wadhwani Centre for Entrepreneurship. Teams pitch growth-stage startup ideas. ISB attracts top-tier corporate judges including VCs and seasoned entrepreneurs.",
+rounds:["Written application","Online pitch round","Finals at ISB Hyderabad"],
+tips:"ISB's entrepreneur culture is extremely sophisticated. Show unit economics and a clear path to profitability. Know the Indian VC landscape — reference real investors and market comps.",
+website:"https://www.isb.edu/en/research-thought-leadership/research-centres-institutes/wadhwani-centre-for-entrepreneurship-development.html",eligibleForVanshie:false,indiaActive:true},
+
+{id:56,name:"Microsoft Imagine Cup",organizer:"Microsoft",type:"corporate",region:"global",categories:["technology","social"],eligibility:["ug","pg"],teamSize:"1–3",months:[11,12,1,2,3,4],timeline:"Nov – Apr",prize:"$100,000 + Azure credits",prestige:4,difficulty:"high",
+description:"Microsoft's global flagship student tech competition. Teams build an AI or tech solution to address global challenges (health, sustainability, accessibility). India has an active Imagine Cup community with college rounds leading to national and global stages.",
+rounds:["Online registration & project submission","National qualifier","Regional semi-finals","World championship (Seattle)"],
+tips:"Microsoft judges look for Azure integration and responsible AI principles. The solution should be deployable — judges try to use your product. Know Microsoft's AI for Good initiative themes.",
+website:"https://imaginecup.microsoft.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:57,name:"IIM Shillong — Verve",organizer:"IIM Shillong",type:"university",region:"india",categories:["consulting","general","social"],eligibility:["ug","pg","mba"],teamSize:"2–3",months:[3,4],timeline:"Mar – Apr",prize:"₹25,000+",prestige:3,difficulty:"medium",
+description:"IIM Shillong's cultural-management fest. Verve is unique for its focus on Northeast India's social and economic context. Cases often have a development or sustainability angle. Good for those interested in social business.",
+rounds:["Online qualifier","Finals at IIM Shillong campus"],
+tips:"IIM Shillong appreciates awareness of Northeast India's business landscape. Unique sectors like bamboo, organic farming, and tourism feature. Judges appreciate genuine appreciation for the region.",
+website:"https://iimshillong.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:58,name:"ICAI Finance & Accounting Quiz",organizer:"Institute of Chartered Accountants of India",type:"ngo",region:"india",categories:["finance"],eligibility:["ug"],teamSize:"2",months:[1,2,3],timeline:"Jan – Mar",prize:"Recognition + prizes",prestige:3,difficulty:"medium",
+description:"ICAI's competitions for commerce and finance students. Directly relevant to BCom students. Tests accounting standards, taxation, and corporate finance knowledge at a high level.",
+rounds:["Chapter-level qualifier","Regional round","National finals"],
+tips:"ICAI competitions are very relevant for BCom students — overlap with your corporate accounting syllabus is high. IndAS, GST, and Companies Act knowledge is essential.",
+website:"https://www.icai.org",eligibleForVanshie:true,indiaActive:true},
+
+{id:59,name:"CIMA Global Business Challenge",organizer:"CIMA (Chartered Institute of Management Accountants)",type:"ngo",region:"global",categories:["finance","strategy"],eligibility:["ug","pg"],teamSize:"3–4",months:[4,5,6],timeline:"Apr – Jun",prize:"International travel + prizes",prestige:3,difficulty:"medium",
+description:"CIMA's global case competition for management accounting students. India participates actively. Teams analyze a business scenario with a management accounting lens — costing, performance management, and strategic finance.",
+rounds:["National qualifier","Regional finals","Global finals"],
+tips:"CIMA cases are unique — they go deep on management accounting (variance analysis, ABC costing, balanced scorecard). Read the CIMA pre-seen material thoroughly before competition day. Strategic Business Case (SBC) format is tested.",
+website:"https://www.cimaglobal.com/Our-locations/India/Students/",eligibleForVanshie:true,indiaActive:true},
+
+{id:60,name:"Mastercard Masters of Analytics Challenge",organizer:"Mastercard",type:"corporate",region:"global",categories:["technology","finance","strategy"],eligibility:["pg","mba"],teamSize:"3–4",months:[9,10],timeline:"Sep – Nov",prize:"Prizes + Mastercard mentorship",prestige:4,difficulty:"high",
+description:"Mastercard's data analytics-driven business competition. Teams use transaction data and business insights to solve real financial inclusion or commerce challenges. Highly data-driven — requires at least one analytical team member.",
+rounds:["Online qualifier","Data analysis round","Presentation finals"],
+tips:"Mastercard values data storytelling over pure analysis. Translate your findings into business actions — what should Mastercard do? Financial inclusion and underserved markets are recurring themes.",
+website:"https://www.mastercard.com/global/en/business/issuers/grow-your-business/start-programs.html",eligibleForVanshie:false,indiaActive:true},
+
+{id:61,name:"Amazon Ace",organizer:"Amazon India",type:"corporate",region:"india",categories:["strategy","technology","consulting"],eligibility:["pg","mba"],teamSize:"3–4",months:[8,9],timeline:"Aug – Sep",prize:"PPO + ₹5 lakh+",prestige:4,difficulty:"high",
+description:"Amazon India's flagship MBA competition. Participants solve real Amazon business challenges across categories: supply chain, marketplace strategy, AWS, or consumer experience. Winner PPOs and cash prizes make this India's most sought-after corporate MBA competition alongside Mahindra War Room.",
+rounds:["Online qualifier","Shortlisted teams (Amazon HR screening)","Semi-finals","Finals at Amazon India HQ (Bangalore)"],
+tips:"Amazon cases are framed around Leadership Principles (LPs). Know all 16 LPs and make sure your recommendation explicitly maps to them. Frugality, customer obsession, and dive deep are particularly valued in case recommendations.",
+website:"https://www.amazon.jobs/content/en/teams/amazon-india",eligibleForVanshie:false,indiaActive:true},
+
+{id:62,name:"Bloomberg Finance Competition (India)",organizer:"Bloomberg / FICCI",type:"corporate",region:"india",categories:["finance"],eligibility:["ug","pg"],teamSize:"2–3",months:[6,7],timeline:"Jun – Aug",prize:"Bloomberg terminal access + prizes",prestige:3,difficulty:"medium",
+description:"Bloomberg runs finance competitions through its university outreach in India. Tests Bloomberg Terminal usage, financial data analysis, and market understanding. Highly practical — you use Bloomberg tools to solve cases.",
+rounds:["Online Bloomberg Aptitude Test (BAT)","Case round (Bloomberg data)","Finals"],
+tips:"Bloomberg competitions reward terminal fluency. Take Bloomberg's free online training before applying. Know how to pull financial data, build charts, and use the formula sheet. The BAT (Bloomberg Aptitude Test) is the gateway.",
+website:"https://www.bloomberg.com/professional/product/bloomberg-for-education/",eligibleForVanshie:true,indiaActive:true},
+
+{id:63,name:"AIESEC Case Competition (India)",organizer:"AIESEC India",type:"ngo",region:"india",categories:["hr","social","general"],eligibility:["ug"],teamSize:"3–4",months:[3,4,5],timeline:"Mar – May",prize:"Certificate + prizes",prestige:2,difficulty:"low",
+description:"AIESEC runs a variety of business and social impact competitions across Indian universities. While not the most prestigious, AIESEC comps are excellent for first-time participants and build confidence in structured thinking and presentation skills.",
+rounds:["Local university round","National round"],
+tips:"AIESEC is primarily a learning platform. Focus on clear communication and structured thinking rather than trying to 'win.' Great for building your first competition portfolio entry.",
+website:"https://aiesec.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:64,name:"Goonj Social Entrepreneurship Challenge",organizer:"Goonj NGO",type:"ngo",region:"india",categories:["social","strategy"],eligibility:["ug","pg"],teamSize:"3–4",months:[10,11],timeline:"Oct – Nov",prize:"Social impact recognition",prestige:3,difficulty:"low",
+description:"Goonj's challenge invites students to develop solutions for social supply chain problems or community development in India. Aligns with your NationBuilding Impact Chapter work at SRCC.",
+rounds:["Proposal submission","Impact pitch round","Finals"],
+tips:"Goonj is India's most credible grassroots social organization. Their challenge rewards contextual understanding of rural India and material dignity. Read Goonj founder Anshu Gupta's work before participating.",
+website:"https://goonj.org",eligibleForVanshie:true,indiaActive:true},
+
+{id:65,name:"IIM Udaipur — Udyam",organizer:"IIM Udaipur",type:"university",region:"india",categories:["strategy","general"],eligibility:["ug","pg","mba"],teamSize:"2–3",months:[2,3],timeline:"Feb – Mar",prize:"₹20,000+",prestige:3,difficulty:"medium",
+description:"IIM Udaipur's management fest set in the beautiful lake city. Udyam features case competitions, entrepreneurship pitches, and sustainable business challenges. A smaller, more intimate competition than the older IIMs.",
+rounds:["Online qualifier","Finals at IIM Udaipur campus"],
+tips:"IIM Udaipur has a strong sustainability focus — weave in ESG and circular economy thinking into recommendations. The city itself is a luxury tourism hub — hospitality and experiential business cases sometimes appear.",
+website:"https://iimu.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:66,name:"IIM Ranchi — Udbhav",organizer:"IIM Ranchi",type:"university",region:"india",categories:["hr","general"],eligibility:["ug","pg","mba"],teamSize:"2–3",months:[1,2],timeline:"Jan – Feb",prize:"₹15,000+",prestige:3,difficulty:"low",
+description:"IIM Ranchi's management fest with a special focus on HR and social business. Given IIM Ranchi's proximity to India's tribal heartland, cases often address tribal livelihood and rural employment.",
+rounds:["Online qualifier","Finals at IIM Ranchi campus"],
+tips:"IIM Ranchi is the IIM with the strongest HR focus outside XLRI. Their competitions reward OB knowledge and people management solutions. Good for HRDC SRCC members.",
+website:"https://iimranchi.ac.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:67,name:"Wharton Global High School Investment Competition",organizer:"Wharton School, University of Pennsylvania",type:"university",region:"global",categories:["finance"],eligibility:["ug"],teamSize:"4",months:[10,11,12,1],timeline:"Oct – Jan",prize:"$10,000 + Wharton trip",prestige:4,difficulty:"medium",
+description:"While 'High School' is in the name, Wharton also runs undergraduate-accessible rounds. The competition involves building a diversified investment portfolio and defending it. Strong finance learning curve.",
+rounds:["Online registration","Portfolio submission","Quarterly performance evaluation","Finals"],
+tips:"This competition rewards fundamental equity analysis over trading. Long-term value investing principles (Warren Buffett style) tend to score better than active trading strategies.",
+website:"https://globalcompetition.wharton.upenn.edu",eligibleForVanshie:true,indiaActive:false},
+
+{id:68,name:"YES Bank GenYES — Youth Entrepreneurship",organizer:"YES Bank",type:"corporate",region:"india",categories:["strategy","social"],eligibility:["ug","pg"],teamSize:"3",months:[7,8],timeline:"Jul – Aug",prize:"₹5 lakh+",prestige:3,difficulty:"medium",
+description:"YES Bank's youth entrepreneurship challenge inviting innovative business ideas across fintech, sustainable agriculture, or social impact sectors.",
+rounds:["Idea submission","Online pitch","Regional finals","National finals"],
+tips:"YES Bank favors fintech and financial inclusion themes — they're a banking partner. Show how your solution integrates digital payments or financial services.",
+website:"https://www.yesbank.in",eligibleForVanshie:true,indiaActive:true},
+
+{id:69,name:"NASSCOM 10K Startups Student Track",organizer:"NASSCOM",type:"ngo",region:"india",categories:["technology","strategy"],eligibility:["ug","pg"],teamSize:"3–5",months:[3,4,5,6],timeline:"Mar – Jun",prize:"Incubation + ₹5 lakh seed",prestige:3,difficulty:"medium",
+description:"NASSCOM's student track for the 10K Startups program. Student teams pitch technology-enabled business ideas for incubation support. India's largest tech startup program.",
+rounds:["Application","Screening","Pitch day","Incubation cohort"],
+tips:"NASSCOM wants scalable tech startups. SaaS, deeptech, or AI-enabled solutions are favored. Show traction (even just 10 users) if possible — it dramatically changes your credibility.",
+website:"https://10000startups.com",eligibleForVanshie:true,indiaActive:true},
+
+{id:70,name:"IMT Ghaziabad — Imperium",organizer:"IMT Ghaziabad",type:"university",region:"india",categories:["consulting","general","marketing"],eligibility:["ug","pg","mba"],teamSize:"2–3",months:[10,11],timeline:"Oct – Nov",prize:"₹20,000+",prestige:3,difficulty:"medium",
+description:"IMT Ghaziabad's annual management fest. Highly accessible from SRCC given the NCR location (Ghaziabad is literally your backyard, Vanshie!). Good to participate as the logistics are minimal.",
+rounds:["Online qualifier","Finals at IMT Ghaziabad campus"],
+tips:"Being local (Ghaziabad!) means you can attend in person with zero logistics cost. IMT has a strong B2B and manufacturing case tradition. Know basic supply chain concepts.",
+website:"https://www.imt.edu",eligibleForVanshie:true,indiaActive:true}
+
+]; // end competitions array
+
+/* ============================
+   STATE
+============================ */
+const filters = {region:'all',comptype:'all',category:'all',eligibility:'all',difficulty:'all',month:null};
+let currentView = 'grid';
+let bookmarks = new Set();
+let showBookmarksOnly = false;
+
+/* ============================
+   INIT
+============================ */
+window.onload = function(){
+  updateStats();
+  markMonthsWithComps();
+  renderCards();
+};
+
+function updateStats(){
+  document.getElementById('statTotal').textContent = competitions.length;
+  document.getElementById('statIndia').textContent = competitions.filter(c=>c.region==='india').length;
+  document.getElementById('statGlobal').textContent = competitions.filter(c=>c.region==='global').length;
+  document.getElementById('statUG').textContent = competitions.filter(c=>c.eligibility.includes('ug')).length;
+  document.getElementById('statTier1').textContent = competitions.filter(c=>c.prestige===5).length;
+}
+
+function markMonthsWithComps(){
+  for(let m=1;m<=12;m++){
+    const has = competitions.some(c=>c.months.includes(m));
+    if(has) document.querySelector(`.month-box[data-val="${m}"]`).classList.add('has-comp');
+  }
+}
+
+/* ============================
+   FILTERS
+============================ */
+function setFilter(type,val,el){
+  if(type==='month'){
+    if(filters.month===parseInt(val)){filters.month=null;el.classList.remove('active');}
+    else{
+      document.querySelectorAll('#monthFilter .month-box').forEach(b=>b.classList.remove('active'));
+      filters.month=parseInt(val);el.classList.add('active');
+    }
+  } else {
+    filters[type]=val;
+    const parent = document.getElementById(type+'Filter');
+    if(parent) parent.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    el.classList.add('active');
+  }
+  renderCards();
+}
+
+function clearFilter(type){
+  if(type==='month'){
+    filters.month=null;
+    document.querySelectorAll('#monthFilter .month-box').forEach(b=>b.classList.remove('active'));
+  } else {
+    filters[type]='all';
+    const parent=document.getElementById(type+'Filter');
+    if(parent){parent.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));const first=parent.querySelector('.chip[data-val="all"]');if(first)first.classList.add('active');}
+  }
+  renderCards();
+}
+
+function toggleBookmarkFilter(){
+  showBookmarksOnly=!showBookmarksOnly;
+  document.getElementById('bookmarkFilterBtn').classList.toggle('active-filter',showBookmarksOnly);
+  renderCards();
+}
+
+function getFiltered(){
+  let data = [...competitions];
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  if(q) data=data.filter(c=>c.name.toLowerCase().includes(q)||c.organizer.toLowerCase().includes(q)||(c.categories&&c.categories.some(cat=>cat.includes(q))));
+  if(filters.region!=='all') data=data.filter(c=>c.region===filters.region);
+  if(filters.comptype!=='all') data=data.filter(c=>c.type===filters.comptype);
+  if(filters.category!=='all') data=data.filter(c=>c.categories&&c.categories.includes(filters.category));
+  if(filters.eligibility!=='all') data=data.filter(c=>c.eligibility.includes(filters.eligibility));
+  if(filters.difficulty!=='all') data=data.filter(c=>c.difficulty===filters.difficulty);
+  if(filters.month) data=data.filter(c=>c.months&&c.months.includes(filters.month));
+  if(showBookmarksOnly) data=data.filter(c=>bookmarks.has(c.id));
+  const sort = document.getElementById('sortSelect').value;
+  if(sort==='prestige') data.sort((a,b)=>b.prestige-a.prestige);
+  else if(sort==='name') data.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sort==='month') data.sort((a,b)=>(a.months[0]||13)-(b.months[0]||13));
+  else if(sort==='difficulty') {const dm={high:3,medium:2,low:1};data.sort((a,b)=>dm[b.difficulty]-dm[a.difficulty]);}
+  return data;
+}
+
+/* ============================
+   RENDER
+============================ */
+function renderCards(){
+  const data = getFiltered();
+  document.getElementById('resultCount').innerHTML = `Showing <strong>${data.length}</strong> of ${competitions.length} competitions`;
+  renderActiveFilters();
+  const container = document.getElementById('cardsContainer');
+  if(data.length===0){
+    container.innerHTML=`<div class="no-results"><div class="no-results-icon">🔍</div><h3>No competitions found</h3><p>Try adjusting your filters or search query.</p></div>`;
+    return;
+  }
+  if(currentView==='grid'){
+    container.className='cards-grid';
+    container.innerHTML=data.map(c=>renderCard(c)).join('');
+  } else {
+    container.className='cards-list';
+    container.innerHTML=data.map((c,i)=>renderListItem(c,i+1)).join('');
+  }
+}
+
+function renderActiveFilters(){
+  const wrap=document.getElementById('activeFiltersWrap');
+  const tags=[];
+  if(filters.region!=='all')tags.push({label:'Region: '+filters.region,key:'region'});
+  if(filters.comptype!=='all')tags.push({label:'Type: '+filters.comptype,key:'comptype'});
+  if(filters.category!=='all')tags.push({label:'Category: '+filters.category,key:'category'});
+  if(filters.eligibility!=='all')tags.push({label:'Eligibility: '+filters.eligibility.toUpperCase(),key:'eligibility'});
+  if(filters.difficulty!=='all')tags.push({label:'Difficulty: '+filters.difficulty,key:'difficulty'});
+  if(filters.month)tags.push({label:'Month: '+MONTHS[filters.month-1],key:'month'});
+  if(tags.length===0){wrap.innerHTML='';return;}
+  wrap.innerHTML=`<div class="active-filters"><span class="af-label">Active filters:</span>${tags.map(t=>`<div class="af-tag" onclick="clearFilter('${t.key}')">${t.label} <span class="af-x">×</span></div>`).join('')}</div>`;
+}
+
+function renderCard(c){
+  const stars=Array(5).fill(0).map((_,i)=>`<span class="star ${i<c.prestige?'filled':'empty'}">${i<c.prestige?'★':'☆'}</span>`).join('');
+  const diff=`<span class="diff-badge diff-${c.difficulty}">${c.difficulty}</span>`;
+  const regionTag=c.region==='india'?'<span class="tag tag-india">🇮🇳 India</span>':'<span class="tag tag-global">🌐 Global</span>';
+  const typeTag=c.type==='corporate'?'<span class="tag tag-corporate">Corporate</span>':c.type==='university'?'<span class="tag tag-university">University</span>':'<span class="tag tag-social" style="background:rgba(16,185,129,.1);color:var(--emerald);border-color:rgba(16,185,129,.25)">NGO/Social</span>';
+  const catTags=c.categories.slice(0,2).map(cat=>`<span class="tag tag-${cat}">${cat}</span>`).join('');
+  const eligTags=c.eligibility.includes('ug')?'<span class="tag tag-ug">UG</span>':'';
+  const bm=bookmarks.has(c.id);
+  const bmIcon=bm?'★':'☆';
+  const rounds=(c.rounds||[]).map(r=>`<li>${r}</li>`).join('');
+  const prizeHtml=c.prize?`<span class="prize-badge">💰 ${c.prize}</span>`:'';
+  return `<div class="comp-card${bm?' bookmarked':''}" id="card-${c.id}">
+  <div class="card-top" onclick="toggleExpand(${c.id})">
+    <div class="card-organizer-row">
+      <span class="org-dot" style="background:${orgColor(c.organizer)}"></span>
+      <span class="org-name">${c.organizer}</span>
+    </div>
+    <div class="card-header">
+      <div class="card-name">${c.name}</div>
+      <div class="card-actions">
+        <button class="icon-btn${bm?' bookmarked':''}" onclick="event.stopPropagation();toggleBookmark(${c.id})" title="${bm?'Remove bookmark':'Bookmark'}">${bmIcon}</button>
+      </div>
+    </div>
+    <div class="card-tags">${regionTag}${typeTag}${catTags}${eligTags}</div>
+    <div class="card-meta">
+      <div class="meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><div class="prestige-stars">${stars}</div></div>
+      <div class="meta-item">${diff}</div>
+      <div class="meta-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="meta-val">${c.timeline}</span></div>
+      <div class="meta-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="meta-val">Team: ${c.teamSize}</span></div>
+    </div>
+    ${prizeHtml}
+  </div>
+  <div class="card-expand" id="expand-${c.id}">
+    <hr class="expand-divider"/>
+    <div class="expand-section"><div class="expand-label">About</div><div class="expand-text">${c.description}</div></div>
+    ${rounds?`<div class="expand-section"><div class="expand-label">Rounds</div><ul class="rounds-list">${rounds}</ul></div>`:''}
+    ${c.tips?`<div class="expand-section"><div class="expand-label">💡 Tips for You</div><div class="tips-text">${c.tips}</div></div>`:''}
+  </div>
+  <div class="card-footer">
+    <div class="footer-timeline">📅 <span>${c.timeline}</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      ${c.website?`<a href="${c.website}" target="_blank" class="website-link" onclick="event.stopPropagation()">Visit ↗</a>`:''}
+      <button class="expand-toggle" onclick="toggleExpand(${c.id})" id="toggle-${c.id}">Details <span class="chevron" id="chev-${c.id}">▾</span></button>
+    </div>
+  </div>
+</div>`;
+}
+
+function renderListItem(c,i){
+  const stars=Array(5).fill(0).map((_,j)=>j<c.prestige?'★':'☆').join('');
+  const bm=bookmarks.has(c.id);
+  return `<div class="list-card${bm?' bookmarked':''}" onclick="toggleExpand(${c.id},true)">
+  <div class="list-num">${i}</div>
+  <div class="list-main">
+    <div class="list-name">${c.name}</div>
+    <div class="list-org">${c.organizer}</div>
+  </div>
+  <div class="list-meta">
+    <div class="list-tag-wrap">
+      ${c.region==='india'?'<span class="tag tag-india">🇮🇳</span>':'<span class="tag tag-global">🌐</span>'}
+      ${c.eligibility.includes('ug')?'<span class="tag tag-ug">UG</span>':''}
+    </div>
+    <span style="color:var(--amber);font-size:13px">${stars}</span>
+    <span style="font-size:12px;color:var(--text3)">${c.timeline}</span>
+    <button class="icon-btn${bm?' bookmarked':''}" onclick="event.stopPropagation();toggleBookmark(${c.id})" title="Bookmark">${bm?'★':'☆'}</button>
+  </div>
+</div>`;
+}
+
+function orgColor(org){
+  const colors={'bcg':'#00c853','mckinsey':'#003087','bain':'#cc0000','deloitte':'#86bc25','ey':'#ffe600','kpmg':'#00338d','pwc':'#d04a02','loreal':'#aa0050','pg':'#003087','unilever':'#1f36c7','iima':'#003580','iimb':'#cc0000','iimc':'#003087','amazon':'#ff9900','goldman':'#6d8b74','microsoft':'#f25022','hult':'#e31837','tata':'#244a8b','mahindra':'#e20023'};
+  const lower=org.toLowerCase();
+  for(const[k,v]of Object.entries(colors)){if(lower.includes(k))return v;}
+  const hash=org.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  const hues=[220,160,280,40,340,200,120,60];
+  return `hsl(${hues[hash%hues.length]},65%,55%)`;
+}
+
+function toggleExpand(id,scrollTo){
+  const el=document.getElementById(`expand-${id}`);
+  const chev=document.getElementById(`chev-${id}`);
+  if(!el)return;
+  const open=el.classList.toggle('open');
+  if(chev)chev.classList.toggle('open',open);
+  if(open&&scrollTo){const card=document.getElementById(`card-${id}`);if(card)card.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+
+function toggleBookmark(id){
+  if(bookmarks.has(id))bookmarks.delete(id);
+  else bookmarks.add(id);
+  renderCards();
+}
+
+function setView(v){
+  currentView=v;
+  document.getElementById('gridBtn').classList.toggle('active',v==='grid');
+  document.getElementById('listBtn').classList.toggle('active',v==='list');
+  renderCards();
+}
+
+document.getElementById('searchInput').addEventListener('input',()=>renderCards());
+</script>
+</body>
+</html>
